@@ -56,7 +56,19 @@ It sets up SAML 2.0 single sign-on with Authentik as the identity provider and W
 
 **The tile is missing for a user:** a binding exists but doesn't cover them. Bind the user, or a group they're in, under **Policy / Group / User Bindings**.
 
-**Wrong ACS URL (break-and-fix test, Step 9):** *Not run yet. I'll add the exact error, what the Authentik log showed, and how I put it back after running it.*
+**Wrong ACS URL (break-and-fix test, Step 9).** I broke one setting on purpose: I changed the provider's ACS URL from `http://<server>:<wp-port>/` to `http://<server>:<wp-port>/broken/`, then signed in as the test user two ways.
+
+| | Started from the Authentik tile | Started from WordPress (*Login with Authentik*) |
+|---|---|---|
+| **What the user saw** | A **WordPress** page at `/broken/`: `[WPSAMLERR024] We could not process this request. Please contact your administrator with the mentioned error code.` | An **Authentik** page: *Bad Request. ACS URL of http://<server>:<wp-port>/ doesn't match Provider ACS URL of http://<server>:<wp-port>/broken/.* |
+| **What the Authentik log showed** | A normal **Login** and **Authorize application: WordPress**. No failure at all. | A **Configuration error** with the same mismatch message, right after the login. |
+| **Which side complained** | WordPress | Authentik |
+
+**Why the two differ:** starting from the tile, Authentik follows its own setting, sends the assertion to the wrong address and logs a success. Only WordPress notices. Starting from WordPress, the request tells Authentik where WordPress expects the response, so Authentik catches the mismatch before sending anything.
+
+**The lesson:** if the identity provider logs a sign-in as normal but the app shows an error, the problem is in what the IdP was told to send or where it was told to send it. Compare the provider's ACS URL with the value the plugin shows on its Service Provider Metadata tab. The only trace on the Authentik side was a **Model updated** event on WordPress SAML, which shows when the provider changed and who changed it.
+
+**The fix:** **Applications > Providers > WordPress SAML > Edit**, put the original ACS URL back (the site root with its trailing slash) and **Save Changes**. A fresh sign-in as the test user from the tile landed in WordPress signed in again.
 
 ## Known limits
 
