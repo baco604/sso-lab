@@ -69,6 +69,10 @@ To learn what a broken integration looks like, I changed the provider's ACS URL 
 - **Rotate the signing certificate on a schedule**, and update every app's metadata when it changes.
 - **Run on HTTPS.** SAML assertions pass through the browser, and without HTTPS they're readable in transit.
 
+## Work samples
+
+After the build, I worked the lab's help desk ticket queue: a request for the SAML private key, an email change that created a duplicate WordPress account, and a tile that stopped signing people in because of a change I made. My replies, the lab's automated checks, and what I'd do differently are in [Module 4 work samples](work-samples/module-4-work-samples.md).
+
 ## How this maps to enterprise IAM platforms
 
 I built this in Authentik. Other platforms use different names for the same ideas. This is a concepts map, not a claim of hands-on experience with each one.
