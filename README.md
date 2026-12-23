@@ -40,7 +40,7 @@ The order matters: **plugin, provider, application, metadata.**
 
 ## Testing
 
-In a private window, I signed in to the Authentik user portal as the test user (with MFA), clicked the **WordPress** tile and clicked **Continue** on the consent screen. I landed on the WordPress site already signed in. Authentik logged an **Authorize application** event, and WordPress had created the account on the spot:
+In a private window, I signed in to the Authentik user portal as the test user, clicked the **WordPress** tile and clicked **Continue** on the consent screen. I landed on the WordPress site already signed in. (The test user wasn't asked for an MFA code. MFA only covered one group at the time, and this user wasn't in it. I've since made MFA the default for every account.) Authentik logged an **Authorize application** event, and WordPress had created the account on the spot:
 
 ![WordPress Users, showing the test user created automatically as a Subscriber](screenshots/05-wordpress-jit-user.png)
 *The JIT-created account: username and email are both the test user's email, with the Subscriber role. The admin's email is blurred.*
@@ -68,10 +68,6 @@ To learn what a broken integration looks like, I changed the provider's ACS URL 
 - **Plan for single logout.** The free plugin doesn't support SAML SLO, so signing out of Authentik leaves the WordPress session open.
 - **Rotate the signing certificate on a schedule**, and update every app's metadata when it changes.
 - **Run on HTTPS.** SAML assertions pass through the browser, and without HTTPS they're readable in transit.
-
-## Work samples
-
-After the build, I worked the lab's help desk ticket queue: a request for the SAML private key, an email change that created a duplicate WordPress account, and a tile that stopped signing people in because of a change I made. My replies, the lab's automated checks, and what I'd do differently are in [Module 4 work samples](work-samples/module-4-work-samples.md).
 
 ## How this maps to enterprise IAM platforms
 
